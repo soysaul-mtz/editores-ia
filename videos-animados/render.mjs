@@ -24,7 +24,9 @@ const leeJson = f => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''
 const _marca = (() => { try { return fs.readFileSync(path.join(RAIZ, '../herramientas/marca.txt'), 'utf8').trim(); } catch { return null; } })();   // la marca activa: ../marcas/<marca>/animados.json
 const CFG_F = [_marca && path.join(RAIZ, '../marcas', _marca, 'animados.json'), path.join(RAIZ, 'config/config.json'), path.join(RAIZ, 'config.json'), path.join(RAIZ, 'config.ejemplo.json')].find(f => fs.existsSync(f));
 const CFG = CFG_F ? leeJson(CFG_F) : {};
-guion.usuario = guion.usuario || CFG.usuario || '@tu_usuario';   // el usuario del botón «Seguir» sale de config/config.json
+guion.usuario = guion.usuario || CFG.usuario || '@tu_usuario';
+guion.acento = guion.acento ?? CFG.acento ?? null;   // "oro" = brillos dorados; sin acento, blanco y negro puro
+const PIEZAS = _marca && fs.existsSync(path.join(RAIZ, '../marcas', _marca, 'piezas.js')) ? path.join(RAIZ, '../marcas', _marca, 'piezas.js') : null;   // dibujos propios de la marca (su objeto estrella): se cargan antes que la escena   // el usuario del botón «Seguir» sale de config/config.json
 // navegador: variable CHROME, el que anotó el instalador (herramientas/chrome.txt) o el Chrome / Edge / Chromium instalado en el sistema
 const MAC = process.platform === 'darwin', WIN = process.platform === 'win32';
 const anotado = (() => { try { return fs.readFileSync(path.join(RAIZ, '../herramientas/chrome.txt'), 'utf8').trim(); } catch { return null; } })();
@@ -44,11 +46,12 @@ const SAL = path.join(PROY, 'salida'); fs.mkdirSync(SAL, { recursive: true });
 const viejo = fs.existsSync(path.join(PROY, 'escena.js'));
 const partesJs = viejo ? [] : [1, 2, 3].filter(n => fs.existsSync(path.join(PROY, `escena/parte${n}.js`)));
 const comun = !viejo && fs.existsSync(path.join(PROY, 'escena/comun.js'));
-const HTML = fs.readFileSync(path.join(RAIZ, 'motor/index.html'), 'utf8').replace('<!--ESCENA-->', viejo ? '<script src="/escena.js"></script>' : '<script src="base.js"></script>' + (comun ? '<script src="/escena/comun.js"></script>' : '') + partesJs.map(n => `<script src="/escena/parte${n}.js"></script>`).join(''));
+const HTML = fs.readFileSync(path.join(RAIZ, 'motor/index.html'), 'utf8').replace('<!--ESCENA-->', viejo ? '<script src="/escena.js"></script>' : '<script src="base.js"></script>' + (PIEZAS ? '<script src="/marca/piezas.js"></script>' : '') + (comun ? '<script src="/escena/comun.js"></script>' : '') + partesJs.map(n => `<script src="/escena/parte${n}.js"></script>`).join(''));
 
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.ttf': 'font/ttf', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json' };
 const srv = http.createServer((req, res) => {
   const u = decodeURIComponent(req.url.split('?')[0]);
+  if (u === '/marca/piezas.js' && PIEZAS) { res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' }); return res.end(fs.readFileSync(PIEZAS, 'utf8')); }
   if (u === '/index.html') { res.writeHead(200, { 'Content-Type': 'text/html', 'Cache-Control': 'no-store' }); return res.end(HTML); }
   const f = u === '/escena.js' || u.startsWith('/escena/') || u.startsWith('/recursos/') ? path.join(PROY, u) : path.join(RAIZ, 'motor', u);
   // cada parte va envuelta en su propia función para que sus nombres no choquen con los de las otras partes

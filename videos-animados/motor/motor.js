@@ -18,7 +18,13 @@ const hash = (a, b, k = 0) => { let h = Math.imul(a * 73856093 ^ b * 19349663 ^ 
 
 // ---- mundo: 0 = fondo negro (líneas blancas con brillo), 1 = fondo blanco (línea negra) ----
 let INV = 0;
-const fg = (a = 1) => INV ? `rgba(14,14,14,${clamp(a)})` : `rgba(255,255,255,${clamp(a)})`;
+// acento dorado (opcional): se prende con "acento": "oro" en el guion o en los datos de la marca. Sin eso, oro() es fg() y todo sigue en blanco y negro.
+let ORO = 0, _TINTE = 0;
+const _oro = a => INV ? `rgba(150,104,20,${clamp(a)})` : `rgba(255,203,108,${clamp(a)})`;
+const fg = (a = 1) => _TINTE ? _oro(a) : INV ? `rgba(14,14,14,${clamp(a)})` : `rgba(255,255,255,${clamp(a)})`;
+const oro = (a = 1) => ORO ? _oro(a) : fg(a);
+// dorado(() => aro(...)): lo que se dibuje adentro sale en dorado (líneas, textos, cajas: todo lo que use fg)
+function dorado(fn) { if (!ORO) return fn(); const p = _TINTE; _TINTE = 1; try { return fn(); } finally { _TINTE = p; } }
 const bg = (a = 1) => INV ? `rgba(255,255,255,${clamp(a)})` : `rgba(0,0,0,${clamp(a)})`;
 
 // ---- dibujo ----
@@ -46,6 +52,26 @@ function pastilla(s, x, y, o = {}) {
   T(s, 0, 3, { f, z, w, ls, col: relleno > .5 ? bg(a) : fg(a) });
   ctx.restore(); return pw * k;
 }
+// chispa: destello de cuatro puntas (el brillo de una joya). r = largo de la punta, giro en radianes
+function chispa(x, y, r, a = 1, giro = 0) {
+  if (a <= 0.003 || r <= 0.5) return;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(giro);
+  if (!INV) { ctx.shadowColor = oro(.9 * a); ctx.shadowBlur = r * .9; }
+  ctx.fillStyle = oro(a); ctx.beginPath();
+  for (let k = 0; k < 8; k++) { const an = k * Math.PI / 4, q = k % 2 ? r * .13 : (k % 4 ? r * .62 : r); k ? ctx.lineTo(Math.sin(an) * q, -Math.cos(an) * q) : ctx.moveTo(0, -q); }
+  ctx.closePath(); ctx.fill(); ctx.shadowBlur = 0;
+  ctx.fillStyle = INV ? oro(a) : `rgba(255,246,222,${clamp(a)})`; ctx.beginPath(); ctx.arc(0, 0, Math.max(1.2, r * .09), 0, 6.2832); ctx.fill();
+  ctx.restore();
+}
+// chispas: destellos que titilan dentro de un rectángulo (x, y = centro). n cuántos, r tamaño, vel qué tan seguido titilan
+function chispas(t, x, y, w, h, o = {}) {
+  const { n = 9, r = 26, a = 1, semilla = 1, vel = 1 } = o; if (a <= 0.003) return;
+  for (let i = 0; i < n; i++) {
+    const ciclo = 1.1 + hash(i, semilla, 1) * 1.5, u = ((t * vel + hash(i, semilla, 2) * ciclo) % ciclo) / ciclo, vuelta = Math.floor((t * vel + hash(i, semilla, 2) * ciclo) / ciclo);
+    const k = Math.sin(Math.PI * clamp(u * 2.4)); if (k <= 0.02) continue;   // titila rápido y descansa
+    chispa(x + (hash(i, semilla + vuelta, 3) - .5) * w, y + (hash(i, semilla + vuelta, 4) - .5) * h, r * (.45 + hash(i, semilla, 5) * .75) * (.5 + .5 * k), a * k, u * .9);
+  }
+}
 // etiqueta chica en mayúsculas (letra de máquina)
 function etiqueta(s, x, y, o = {}) {
   const { a = 1, z = 30, solida = false, al = 'center', marco = true } = o; if (a <= 0.003) return 0;
@@ -67,14 +93,14 @@ function camara(o) {
   return (x, y, z) => { x -= tx; y -= ty; z -= tz; const X = x * cy_ - z * sy, Z0 = x * sy + z * cy_, Y = y * cp - Z0 * sp, Z = y * sp + Z0 * cp + dist; if (Z < .2) return null; const s = f / Z; return { x: cx + X * s, y: cy - Y * s, z: Z, s }; };
 }
 // fondo con vida: puntos a distintas profundidades, los fuera de foco se ven como discos suaves
-const _R = rng(11), POLVO = Array.from({ length: 150 }, () => ({ x: (_R() - .5) * 3400, y: (_R() - .5) * 5200, z: _R() * 1700, p: _R() * 6.28 }));
+const _R = rng(11), POLVO = Array.from({ length: 150 }, (_, i) => ({ x: (_R() - .5) * 3400, y: (_R() - .5) * 5200, z: _R() * 1700, p: _R() * 6.28, i }));
 function fondo(t, a = 1) {
   if (a <= 0.01) return;
   for (const s of POLVO) {
     const z = ((s.z - t * 26) % 1700 + 1700) % 1700 + 220, k = 760 / z, x = 540 + (s.x + Math.sin(t * .23 + s.p) * 60) * k, y = 960 + (s.y + Math.cos(t * .19 + s.p) * 40) * k;
     if (x < -80 || x > W + 80 || y < -80 || y > H + 80) continue;
     const foco = Math.abs(z - 980) / 980, r = (INV ? 1.5 : 2) * k * (1 + foco * 7), al = (INV ? .3 : .6) * a / (1 + foco * foco * 22) * clamp((1920 - z) / 300) * clamp((z - 220) / 160);
-    disco(x, y, r, al);
+    if (ORO && s.i % 4 === 0) disco(x, y, r * 1.15, 1, oro(Math.min(1, al * 1.7))); else disco(x, y, r, al);   // con acento: una de cada cuatro motas es dorada
   }
 }
 const miles = n => Math.round(n).toLocaleString('en-US');

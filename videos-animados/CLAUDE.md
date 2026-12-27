@@ -47,7 +47,7 @@ No escribas ni animes de memoria: lee el documento que toca antes de empezar.
 
 - **Datos confirmados.** Ningún número, fecha, nombre o cita sin fuente leída. Lo que no se puede confirmar no se usa.
 - **El guion va primero en el chat** y no se genera voz hasta que la persona lo apruebe.
-- **Blanco y negro, por código.** Sin imágenes externas, sin video de IA, sin color, sin logotipos ni caras reales.
+- **Blanco y negro, por código.** Sin imágenes externas, sin video de IA, sin color, sin logotipos ni caras reales. Única excepción de color: si la marca o el guion traen `"acento": "oro"`, los brillos dorados (`docs/2-ESTILO-VISUAL.md`, «Acento dorado»).
 - **Cada frase con su objeto propio.** Nada reciclado de otro video. Casi sin palabras en pantalla.
 - **Todo amarrado a la palabra de la voz** con `q()`. Nunca segundos escritos a mano.
 - **Mira tus cuadros antes de dar algo por bueno.** Una parte que no revisaste en su hoja de contacto no está terminada.

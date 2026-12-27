@@ -35,7 +35,7 @@ function seguir(t, tSig, y = 1490) {
 // ---- arranque ----
 window.init = async function (D) {
   await document.fonts.load('700 60px Inter'); await document.fonts.load('italic 400 60px "Instrument Serif"'); await document.fonts.load('600 26px "JetBrains Mono"'); await document.fonts.ready;
-  GUION = D.guion; const W_ = D.palabras, pant = GUION.pantallas;
+  GUION = D.guion; const W_ = D.palabras, pant = GUION.pantallas; ORO = GUION.acento === 'oro' ? 1 : 0;
   const de = p => W_.filter(x => x.pantalla === p);
   // q(pantalla, 'palabra', n) = segundo en que la voz dice esa palabra (la n-ésima vez dentro de esa pantalla)
   const q = (p, pal, n = 0) => { const w = de(p).filter(x => norm(x.texto) === norm(pal))[n]; if (!w) throw new Error(`No encuentro «${pal}» (#${n}) en la pantalla ${p}: «${pant[p].voz}»`); return w.inicio; };
@@ -64,7 +64,7 @@ function portadaTitulo(t) { // el título se ve en los primeros cuadros (portada
   const a = sal(t, .1, .25), p = GUION.portada; if (a <= 0 || !p) return; const dy = -(1 - a) * 40, y0 = GUION.portada_y || 500;
   const z1 = Math.min(116, 116 * 940 / Math.max(940, ancho(p[0], { z: 116, w: 800 }))), z2 = Math.min(150, 150 * 960 / Math.max(960, ancho(p[1] || '', { f: 'serif', z: 150 })));
   if (!INV) { const g = ctx.createLinearGradient(0, y0 - 160, 0, y0 + 300); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.3, `rgba(0,0,0,${.75 * a})`); g.addColorStop(.75, `rgba(0,0,0,${.75 * a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, y0 - 160, W, 460); }
-  T(p[0], 540, y0 + dy, { z: z1, w: 800, a }); if (p[1]) T(p[1], 540, y0 + 140 + dy, { f: 'serif', z: z2, a });
+  T(p[0], 540, y0 + dy, { z: z1, w: 800, a }); if (p[1]) T(p[1], 540, y0 + 140 + dy, { f: 'serif', z: z2, a, col: oro(a) });
 }
 
 window.render = function (t) {

@@ -28,7 +28,7 @@ Cada pantalla es una frase de la voz:
 
 ## Especificaciones (con esto se revisa tu video)
 
-1. **Blanco y negro puro.** Solo `fg()` y `bg()` (y grises con su alfa). Ningún color, ninguna imagen externa, ningún emoji.
+1. **Blanco y negro puro.** Solo `fg()` y `bg()` (y grises con su alfa). Ningún color, ninguna imagen externa, ningún emoji. Única excepción: si el guion o la marca traen `"acento": "oro"`, el dorado de `oro()`, `dorado()` y `chispa()`, siempre como acento (máximo una cuarta parte de lo que se ve).
 2. **Un gráfico propio por frase.** Cada pantalla tiene su objeto o gráfico que ilustra lo que se dice y entra con la palabra clave. El video completo lleva **al menos 7 objetos distintos**.
 3. **Al menos 3 objetos en 3D** por video (con `camara()`, `caja()`, `linea3()`, `poli3()`, `aro3()` o geometría tuya): que giren, que la cámara se acerque, que tengan caras rellenas. Lo que más gusta son las maquetas en 3D con cámara que se mueve (un centro de datos, una oficina vista desde arriba).
 4. **Objetos únicos y reconocibles.** Dibuja las cosas de las que habla la frase (una báscula, un avión, un juzgado, un refrigerador), con detalle: no cajas genéricas con etiqueta. No copies funciones de dibujo de la plantilla ni de otros videos. Si el guion pide algo parecido a lo de otro video, dibújalo distinto.
@@ -70,6 +70,8 @@ PARTE(1, {
 - **Texto:** `T(texto,x,y,{f:'sans'|'serif'|'mono', z, w, a, al, ls})`, `ancho()`, `palabra()`, `frase()`, `etiqueta()`, `pastilla()`, `miles(n)`.
 - **2D:** `linea`, `disco`, `aro`, `rr` (rectángulo redondeado), `trazo(puntos, progreso)` y todo el `ctx` de canvas (curvas, degradados con `fg()`, recortes).
 - **3D:** `camara({yaw,pitch,dist,tx,ty,tz,f,cx,cy})` devuelve `P(x,y,z)` → `{x,y,z,s}`; `caja(P,x,y,z,w,h,d,{tono,lw,a})`, `linea3`, `poli3`, `aro3`, `ESFERA` (760 puntos en una esfera).
+- **Acento dorado** (solo con `"acento": "oro"`; sin eso estas funciones dibujan en blanco): `oro(a)` da el color; `dorado(() => …)` pinta en dorado todo lo que se dibuje adentro; `chispa(x, y, r, a, giro)` es un destello de cuatro puntas; `chispas(t, x, y, ancho, alto, {n, r, a, semilla, vel})` son varios que titilan.
+- **Piezas de la marca:** si la marca activa tiene `../marcas/<marca>/piezas.js`, el motor lo carga antes de tu escena. Ahí vive el objeto estrella de esa marca (léelo antes de animar y úsalo; no lo copies a tu escena).
 - **Automático:** fondo con partículas, resplandor en el mundo negro, viñeta, destellos, título de portada, botón `seguir()`.
 
 **Ojo con la cámara:** el signo de `pitch` engaña. Para ver algo **desde arriba** (como una maqueta) prueba con `pitch` negativo; antes de construir toda una escena, saca un cuadro con una caja sencilla y confirma desde dónde la estás viendo.

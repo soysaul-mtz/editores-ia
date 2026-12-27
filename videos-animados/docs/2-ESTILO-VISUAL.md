@@ -23,6 +23,17 @@ Mira primero cómo se ve: `guia/ejemplo-hoja.jpg` (un video terminado, cuadro po
 - **Zona segura:** lo importante va entre x 70–1010 y y 250–1620; lo demás lo tapan los botones y el texto de Instagram.
 - Personas: siluetas sencillas sin rasgos. Sin logotipos reales, sin caras de personas reales, sin emojis.
 
+## Acento dorado (opcional, para marcas que quieren verse de lujo)
+
+Se prende con `"acento": "oro"` en `animados.json` de la marca (vale para todos sus videos) o en el `guion.json` de un video. Sin eso, todo sigue en blanco y negro puro.
+
+- El dorado es **acento**: máximo una cuarta parte de lo que hay en el cuadro. Lo demás, línea blanca.
+- Va en lo valioso de la frase: el objeto estrella, el número clave, lo que se enciende, la segunda mitad del golpe.
+- Chispas (`chispa`, `chispas`) solo en los momentos fuertes, pocas y titilando.
+- Algo que «se apaga» pasa de dorado a gris punteado.
+- En el mundo blanco sale como bronce oscuro: ahí, todavía menos.
+- El motor pone solo, en dorado, una de cada cuatro motas del fondo y el segundo renglón de la portada.
+
 ## El sonido
 
 - **Voz:** narrador de ElevenLabs, grave y pausado, que no suene «muy IA». La de fábrica está en `motor/voz_defecto.json` (voz «JARVIS MX · Ágil» con el modelo `eleven_v3` y el tono bajado a 0.905). Cada quien puede poner la suya: cambia `voice_id` por una voz de su biblioteca de ElevenLabs, o usa su propia voz grabada.

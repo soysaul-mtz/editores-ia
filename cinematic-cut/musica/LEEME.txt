@@ -1,0 +1,3 @@
+Pon aquí las canciones que tengas derecho a usar (mp3, wav, m4a).
+El editor toma la primera por orden alfabético y la deja bajita debajo de tu voz.
+Sin canciones, el video sale solo con tu voz.

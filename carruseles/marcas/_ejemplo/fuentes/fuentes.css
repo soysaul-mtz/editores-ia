@@ -1,0 +1,6 @@
+/* Letras de la marca, guardadas en esta carpeta para que el carrusel no dependa de internet.
+   Cada letra de la ficha (titulares, texto, etiquetas) necesita aquí su @font-face con el archivo al lado. */
+@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:block;src:url('instrument-serif.woff2') format('woff2')}
+@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:block;src:url('instrument-serif-italic.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:400;font-display:block;src:url('jost-400.woff2') format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:600;font-display:block;src:url('jost-600.woff2') format('woff2')}

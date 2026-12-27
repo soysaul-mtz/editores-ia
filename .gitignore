@@ -1,0 +1,36 @@
+# lo que deja el instalador
+.venv/
+herramientas/
+node_modules/
+
+# lo de cada persona: sus marcas, sus datos, su música y sus proyectos
+marcas/*
+!marcas/_plantilla/
+*/config/
+*/musica/*
+!*/musica/LEEME.txt
+cinematic-cut/proyectos/*
+!cinematic-cut/proyectos/.mantener
+cinematic-3d/proyectos/*
+!cinematic-3d/proyectos/demo/
+cinematic-3d/proyectos/demo/salida/
+testimoniales/proyectos/
+carruseles/marcas/*
+!carruseles/marcas/_ejemplo/
+carruseles/carruseles/*
+!carruseles/carruseles/_ejemplo/
+carruseles/carruseles/_ejemplo/muestra/slide-*.png
+carruseles/carruseles/_ejemplo/muestra/check/
+
+# lo que se genera al trabajar
+cinematic-3d/estilo-cine/sfx/
+testimoniales/editor/sfx/
+videos-animados/videos/*/salida/
+videos-animados/videos/*/voz/voz_final.wav
+videos-animados/videos/*/voz/respuesta_*.json
+videos-animados/sfx/niveles.json
+
+# basura
+__pycache__/
+*.pyc
+.DS_Store

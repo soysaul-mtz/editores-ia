@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>[PALABRA]</title>
+<link rel="stylesheet" href="../../../marcas/{{MARCA}}/fuentes/fuentes.css">
+<style>
+/* Los valores de :root salen de marcas/{{MARCA}}/ficha.md. Los de aquí son de arranque: cámbialos por los de la ficha. */
+:root{
+  --fondo:#F6F6F4; --texto:#1B1C22; --acento:#D9573E;
+  --gris:#646466; --linea:#E8E8E5; --tinte:#FAE1DA;
+  --f-titulo:'Instrument Serif',serif;
+  --f-texto:'Jost',sans-serif;
+  --f-etiqueta:'Jost',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#bdbdb9;display:flex;flex-direction:column;align-items:center;gap:40px;padding:40px 0;font-family:var(--f-texto);color:var(--texto)}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;flex:none;background:var(--fondo);padding:0 90px}
+.centro{text-align:center}
+
+/* piezas fijas */
+.hdr{position:absolute;top:58px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:12px;font-size:21px;font-weight:600}
+.hdr img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.meta{position:absolute;top:117px;left:90px;font-family:var(--f-etiqueta);font-size:20px;letter-spacing:.2em;color:var(--gris)}
+.kp{display:inline-block;margin-top:200px;font-family:var(--f-etiqueta);font-size:22px;font-weight:600;letter-spacing:.2em;color:var(--acento);border:2px solid var(--acento);border-radius:40px;padding:12px 24px}
+.pager{position:absolute;bottom:58px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px}
+.pager i{width:10px;height:10px;border-radius:50%;background:var(--texto);opacity:.18}
+.pager .on{width:28px;border-radius:10px;background:var(--acento);opacity:1}
+
+/* texto */
+h1{font-family:var(--f-titulo);font-weight:400;font-size:100px;line-height:1;letter-spacing:-.02em;margin:50px 0 0}
+h1 em{font-style:italic;color:var(--acento)}
+.portada h1{font-size:128px;line-height:.98}
+.clave{font-family:var(--f-titulo);font-style:italic;color:var(--acento);font-size:110px;line-height:1;margin-top:30px}
+.step{display:flex;align-items:center;gap:30px;margin-top:36px}
+.step h1{margin:0}
+.bignum{font-family:var(--f-titulo);font-style:italic;color:var(--acento);font-size:200px;line-height:.85}
+.lead{font-size:38px;line-height:1.38;color:var(--gris);margin-top:30px}
+.lead b{color:var(--texto);font-weight:600}
+.sigue{position:absolute;left:90px;bottom:108px;font-family:var(--f-titulo);font-style:italic;font-size:46px;color:var(--acento)}
+
+/* visuales */
+.ill{position:absolute;left:90px;right:90px;bottom:150px;display:flex;flex-direction:column;align-items:center}
+.card{background:#fff;border:1px solid var(--linea);border-radius:24px;box-shadow:0 12px 40px rgba(0,0,0,.05)}
+.ex{font-family:var(--f-etiqueta);font-size:20px;letter-spacing:.14em;color:var(--gris);margin-top:16px}
+
+/* cierre */
+.rule{width:110px;height:6px;border-radius:4px;background:var(--acento);margin:60px auto 0}
+.cta{width:900px;margin:60px auto 0;border-radius:70px;padding:36px 50px;font-size:36px;line-height:1.4;font-weight:600}
+.cta mark{background:var(--acento);color:#fff;font-weight:600;border-radius:10px;padding:2px 12px}
+.sigueme{font-size:30px;color:var(--gris);margin-top:36px}
+.sigueme b{color:var(--texto);font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<div class="slide portada">
+  <div class="hdr"><img src="../../../marcas/{{MARCA}}/avatar.png" alt="">[@CUENTA]</div>
+  <div class="meta">01 / 03</div>
+  <span class="kp">[ETIQUETA]</span>
+  <h1>[TITULAR DE LA&nbsp;PORTADA.]</h1>
+  <div class="clave">[La frase&nbsp;clave.]</div>
+  <div class="sigue">[N] pasos →</div>
+  <div class="pager"><i class="on"></i><i></i><i></i></div>
+</div>
+
+<!-- PASO -->
+<div class="slide">
+  <div class="hdr"><img src="../../../marcas/{{MARCA}}/avatar.png" alt="">[@CUENTA]</div>
+  <div class="meta">02 / 03</div>
+  <span class="kp">PASO 1 DE [N]</span>
+  <div class="step"><div class="bignum">1</div><h1>[Titular con <em>frase clave.</em>]</h1></div>
+  <div class="lead">[Bajada en una o dos líneas.] <b>[Lo importante en negritas.]</b></div>
+  <div class="ill">
+    <div class="card" style="width:860px;height:300px"><!-- visual --></div>
+    <div class="ex">EJEMPLO ILUSTRATIVO</div>
+  </div>
+  <div class="pager"><i></i><i class="on"></i><i></i></div>
+</div>
+
+<!-- CIERRE -->
+<div class="slide centro">
+  <div class="hdr"><img src="../../../marcas/{{MARCA}}/avatar.png" alt="">[@CUENTA]</div>
+  <div class="meta">03 / 03</div>
+  <span class="kp" style="margin-top:230px">[ETIQUETA]</span>
+  <h1 style="font-size:124px">[Titular del cierre con <em>frase clave.</em>]</h1>
+  <div class="rule"></div>
+  <div class="card cta">[LA INVITACIÓN DEL CIERRE, con la <mark>PALABRA</mark> si la lleva]</div>
+  <div class="sigueme">Sígueme: <b>[@CUENTA]</b></div>
+  <div class="pager"><i></i><i></i><i class="on"></i></div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,2 @@
+Aquí van las canciones de esta marca (mp3, m4a o wav). Solo música que la persona tenga derecho a usar.
+Para que los editores la usen, en kit.json pon en "musica" la ruta completa de esta carpeta. Vacío = el video sale sin música.

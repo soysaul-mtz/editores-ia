@@ -1,0 +1,13 @@
+{
+  "marca": "{{MARCA}}",
+  "nombre": "Nombre Apellido",
+  "handle": "@su_usuario",
+  "idioma": "es",
+  "cta": "",
+  "nombres": ["{{MARCA}}"],
+  "cambia": {},
+  "claves": [],
+  "musica": "",
+  "duracion_max": 60,
+  "piel": {"activo": true, "fuerza": 0.45, "suave": 0.8, "color": 0, "ojeras": 0.4}
+}

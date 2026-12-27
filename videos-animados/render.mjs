@@ -25,6 +25,7 @@ const _marca = (() => { try { return fs.readFileSync(path.join(RAIZ, '../herrami
 const CFG_F = [_marca && path.join(RAIZ, '../marcas', _marca, 'animados.json'), path.join(RAIZ, 'config/config.json'), path.join(RAIZ, 'config.json'), path.join(RAIZ, 'config.ejemplo.json')].find(f => fs.existsSync(f));
 const CFG = CFG_F ? leeJson(CFG_F) : {};
 guion.usuario = guion.usuario || CFG.usuario || '@tu_usuario';
+guion.subtitulos = guion.subtitulos ?? CFG.subtitulos ?? false;   // true = subtítulos palabra por palabra abajo
 guion.acento = guion.acento ?? CFG.acento ?? null;   // "oro" = brillos dorados; sin acento, blanco y negro puro
 const PIEZAS = _marca && fs.existsSync(path.join(RAIZ, '../marcas', _marca, 'piezas.js')) ? path.join(RAIZ, '../marcas', _marca, 'piezas.js') : null;   // dibujos propios de la marca (su objeto estrella): se cargan antes que la escena   // el usuario del botón «Seguir» sale de config/config.json
 // navegador: variable CHROME, el que anotó el instalador (herramientas/chrome.txt) o el Chrome / Edge / Chromium instalado en el sistema

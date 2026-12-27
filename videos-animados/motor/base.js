@@ -32,10 +32,42 @@ function seguir(t, tSig, y = 1490) {
   T(ya ? 'Siguiendo ✓' : 'Seguir', 0, 3, { z: 56, w: 700, col: fg(ab) }); ctx.restore();
 }
 
+// ---- subtítulos (opcionales): "subtitulos": true en el guion o en los datos de la marca ----
+// Salen solos de la voz: grupos de hasta tres palabras, con la palabra que se está diciendo resaltada (dorada si hay acento).
+// Una pantalla del guion puede apagarlos con "sin_subs": true (toda) o "sin_subs": 9 (desde su palabra número 9, contando desde 0):
+// se usa cuando esa frase ya está escrita en pantalla, para no decir lo mismo dos veces.
+let SUBS = [];
+function armaSubs(W_, pant) {
+  const G = [], cuenta = {}; let g = null;
+  for (const w of W_) {
+    const k = cuenta[w.pantalla] = (cuenta[w.pantalla] ?? -1) + 1, p = pant[w.pantalla] || {};
+    if (p.sin_subs === true || (typeof p.sin_subs === 'number' && k >= p.sin_subs)) { g = null; continue; }
+    const ult = g && g.w.at(-1), largo = g ? g.w.reduce((s, x) => s + x.texto.length + 1, 0) : 0;
+    if (!g || g.pantalla !== w.pantalla || g.w.length >= 3 || largo + w.texto.length > 20 || /[.?!:;,]$/.test(ult.texto) || w.inicio - ult.fin > .45) { g = { pantalla: w.pantalla, w: [] }; G.push(g); }
+    g.w.push(w);
+  }
+  G.forEach((g, i) => { g.a = g.w[0].inicio - .04; g.b = Math.min(g.w.at(-1).fin + .4, G[i + 1] ? G[i + 1].w[0].inicio - .04 : 1e9); });
+  return G;
+}
+function subtitulos(t) {
+  const g = SUBS.find(g => t >= g.a && t < g.b); if (!g) return;
+  const z = 66, f = `800 ${z}px Inter`, txt = g.w.map(w => w.texto.replace(/[.,;:]+$/, '')), ent = eo(pr(t, g.a, g.a + .1));
+  ctx.save(); ctx.font = f; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  const esp = ctx.measureText(' ').width, an = txt.map(s => ctx.measureText(s).width), total = an.reduce((s, x) => s + x, 0) + esp * (txt.length - 1), k = Math.min(1, 930 / total);
+  ctx.translate(540, (GUION.subtitulos_y || 1410) + (1 - ent) * 12); ctx.scale(k, k); ctx.globalAlpha = ent;
+  let x = -total / 2;
+  g.w.forEach((w, i) => {
+    const sig = g.w[i + 1], activa = t >= w.inicio - .03 && (!sig || t < sig.inicio - .03);
+    ctx.lineWidth = 14; ctx.strokeStyle = bg(.9); ctx.strokeText(txt[i], x, 0);                     // borde del color del fondo: se lee sobre cualquier dibujo
+    ctx.fillStyle = activa ? oro(1) : fg(.95); ctx.fillText(txt[i], x, 0); x += an[i] + esp;
+  });
+  ctx.restore();
+}
+
 // ---- arranque ----
 window.init = async function (D) {
   await document.fonts.load('700 60px Inter'); await document.fonts.load('italic 400 60px "Instrument Serif"'); await document.fonts.load('600 26px "JetBrains Mono"'); await document.fonts.ready;
-  GUION = D.guion; const W_ = D.palabras, pant = GUION.pantallas; ORO = GUION.acento === 'oro' ? 1 : 0;
+  GUION = D.guion; const W_ = D.palabras, pant = GUION.pantallas; ORO = GUION.acento === 'oro' ? 1 : 0; SUBS = GUION.subtitulos ? armaSubs(W_, pant) : [];
   const de = p => W_.filter(x => x.pantalla === p);
   // q(pantalla, 'palabra', n) = segundo en que la voz dice esa palabra (la n-ésima vez dentro de esa pantalla)
   const q = (p, pal, n = 0) => { const w = de(p).filter(x => norm(x.texto) === norm(pal))[n]; if (!w) throw new Error(`No encuentro «${pal}» (#${n}) en la pantalla ${p}: «${pant[p].voz}»`); return w.inicio; };
@@ -80,6 +112,7 @@ window.render = function (t) {
   for (const [a, b] of BLANCOS) { destello(t, a, 1); destello(t, b, 0); }
   for (const r2 of RANGOS.slice(1)) if (!BLANCOS.some(([a, b]) => Math.abs(a - r2.a) < .2 || Math.abs(b - r2.a) < .2)) destello(t, r2.a, !esBlanco(r2.a), true);   // corte entre partes: destello corto
   if (!INV) { const g = ctx.createRadialGradient(540, 960, 600, 540, 960, 1250); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (SUBS.length && !window.PORTADA) subtitulos(t);   // van encima de todo y sin resplandor, para que se lean nítidos
 };
 
 // ---- auditoría de texto: dónde cae cada letrero y cuántas palabras hay en pantalla ----

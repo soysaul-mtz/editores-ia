@@ -34,6 +34,15 @@ Se prende con `"acento": "oro"` en `animados.json` de la marca (vale para todos 
 - En el mundo blanco sale como bronce oscuro: ahí, todavía menos.
 - El motor pone solo, en dorado, una de cada cuatro motas del fondo y el segundo renglón de la portada.
 
+## Subtítulos (opcional)
+
+Se prenden con `"subtitulos": true` en `animados.json` de la marca (vale para todos sus videos) o en el `guion.json` de un video. Sin eso, el video va sin subtítulos, como siempre.
+
+- Los pone el motor con los tiempos de la voz: de una a tres palabras, letra gruesa, centrados en y≈1410.
+- La palabra que se está diciendo va en dorado si la marca tiene acento; si no, todo en blanco.
+- La franja de y 1340 a 1480 queda libre en todo el video: los dibujos van arriba.
+- Donde la animación ya escribe la frase en grande (el golpe, la pregunta final) o donde va el botón de seguir, se apagan con `"sin_subs"` en esa pantalla para no repetir letras.
+
 ## El sonido
 
 - **Voz:** narrador de ElevenLabs, grave y pausado, que no suene «muy IA». La de fábrica está en `motor/voz_defecto.json` (voz «JARVIS MX · Ágil» con el modelo `eleven_v3` y el tono bajado a 0.905). Cada quien puede poner la suya: cambia `voice_id` por una voz de su biblioteca de ElevenLabs, o usa su propia voz grabada.

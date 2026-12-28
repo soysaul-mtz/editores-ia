@@ -19,8 +19,14 @@ const hash = (a, b, k = 0) => { let h = Math.imul(a * 73856093 ^ b * 19349663 ^ 
 // ---- mundo: 0 = fondo negro (líneas blancas con brillo), 1 = fondo blanco (línea negra) ----
 let INV = 0;
 // acento dorado (opcional): se prende con "acento": "oro" en el guion o en los datos de la marca. Sin eso, oro() es fg() y todo sigue en blanco y negro.
-let ORO = 0, _TINTE = 0;
-const _oro = a => INV ? `rgba(150,104,20,${clamp(a)})` : `rgba(255,203,108,${clamp(a)})`;
+let ORO = 0, _TINTE = 0, _AC = [255, 203, 108], _ACI = [150, 104, 20];   // color del acento en el mundo negro y, más oscuro, en el blanco
+const _oro = a => { const c = INV ? _ACI : _AC; return `rgba(${c[0]},${c[1]},${c[2]},${clamp(a)})`; };
+// "acento": "oro" = dorado; "acento": "#3FA9FF" = el color de la marca (seis cifras). Sin acento, blanco y negro puro.
+function ponAcento(v) {
+  _AC = [255, 203, 108]; _ACI = [150, 104, 20]; if (v === 'oro') return 1;
+  const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(v || ''); if (!m) return 0;
+  _AC = m.slice(1).map(h => parseInt(h, 16)); _ACI = _AC.map(c => Math.round(c * .55)); return 1;
+}
 const fg = (a = 1) => _TINTE ? _oro(a) : INV ? `rgba(14,14,14,${clamp(a)})` : `rgba(255,255,255,${clamp(a)})`;
 const oro = (a = 1) => ORO ? _oro(a) : fg(a);
 // dorado(() => aro(...)): lo que se dibuje adentro sale en dorado (líneas, textos, cajas: todo lo que use fg)

@@ -67,7 +67,7 @@ function subtitulos(t) {
 // ---- arranque ----
 window.init = async function (D) {
   await document.fonts.load('700 60px Inter'); await document.fonts.load('italic 400 60px "Instrument Serif"'); await document.fonts.load('600 26px "JetBrains Mono"'); await document.fonts.ready;
-  GUION = D.guion; const W_ = D.palabras, pant = GUION.pantallas; ORO = GUION.acento === 'oro' ? 1 : 0; SUBS = GUION.subtitulos ? armaSubs(W_, pant) : [];
+  GUION = D.guion; const W_ = D.palabras, pant = GUION.pantallas; ORO = ponAcento(GUION.acento); SUBS = GUION.subtitulos ? armaSubs(W_, pant) : [];
   const de = p => W_.filter(x => x.pantalla === p);
   // q(pantalla, 'palabra', n) = segundo en que la voz dice esa palabra (la n-ésima vez dentro de esa pantalla)
   const q = (p, pal, n = 0) => { const w = de(p).filter(x => norm(x.texto) === norm(pal))[n]; if (!w) throw new Error(`No encuentro «${pal}» (#${n}) en la pantalla ${p}: «${pant[p].voz}»`); return w.inicio; };

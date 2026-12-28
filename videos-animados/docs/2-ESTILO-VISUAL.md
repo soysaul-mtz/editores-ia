@@ -23,9 +23,9 @@ Mira primero cómo se ve: `guia/ejemplo-hoja.jpg` (un video terminado, cuadro po
 - **Zona segura:** lo importante va entre x 70–1010 y y 250–1620; lo demás lo tapan los botones y el texto de Instagram.
 - Personas: siluetas sencillas sin rasgos. Sin logotipos reales, sin caras de personas reales, sin emojis.
 
-## Acento dorado (opcional, para marcas que quieren verse de lujo)
+## Acento: dorado o el color de la marca (opcional)
 
-Se prende con `"acento": "oro"` en `animados.json` de la marca (vale para todos sus videos) o en el `guion.json` de un video. Sin eso, todo sigue en blanco y negro puro.
+Se prende con `"acento": "oro"` (dorado, para marcas que quieren verse de lujo) o con un color de seis cifras, `"acento": "#3FA9FF"` (el color de la marca), en `animados.json` de la marca (vale para todos sus videos) o en el `guion.json` de un video. Sin eso, todo sigue en blanco y negro puro. Las funciones se llaman igual con cualquiera de los dos (`oro()`, `dorado()`, `chispa()`): pintan en el acento que esté puesto. Un video lleva un solo acento, nunca dos colores.
 
 - El dorado es **acento**: máximo una cuarta parte de lo que hay en el cuadro. Lo demás, línea blanca.
 - Va en lo valioso de la frase: el objeto estrella, el número clave, lo que se enciende, la segunda mitad del golpe.
